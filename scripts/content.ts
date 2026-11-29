@@ -40,8 +40,10 @@ export function classifyDatabase(title: string): ContentKind | undefined {
 }
 
 export function isPublished(fields: Record<string, unknown>): boolean {
-  const status = String(fields.status ?? fields.published ?? '').toLowerCase();
-  return fields.published === true || status === 'published' || status === 'true' || status === 'approved';
+  const property = Object.entries(fields).find(([key]) => /^(status|published)$/i.test(key));
+  const value = property?.[1];
+  const status = String(value ?? '').toLowerCase();
+  return value === true || status === 'published' || status === 'true' || status === 'approved';
 }
 
 const read = (source: Record<string, unknown>, ...keys: string[]): unknown => {

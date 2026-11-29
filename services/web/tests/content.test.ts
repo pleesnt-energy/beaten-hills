@@ -24,6 +24,7 @@ describe('Notion content normalization and validation', () => {
     expect(isPublished({ status: 'Draft' })).toBe(false);
     expect(isPublished({ status: 'Published' })).toBe(true);
     expect(isPublished({ published: true })).toBe(true);
+    expect(isPublished({ Status: 'Published' })).toBe(true);
   });
 
   it('accepts a complete fixture with explicit example content', () => {
