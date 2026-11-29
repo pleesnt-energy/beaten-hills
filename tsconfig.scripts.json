@@ -6,7 +6,8 @@
     "strict": true,
     "skipLibCheck": true,
     "noEmit": true,
-    "types": ["node"]
+    "types": ["node"],
+    "typeRoots": ["./services/web/node_modules/@types"]
   },
   "include": ["scripts/**/*.ts"]
 }
