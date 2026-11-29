@@ -1,0 +1,15 @@
+node_modules/
+services/web/dist/
+services/web/coverage/
+services/web/tsconfig.tsbuildinfo
+.DS_Store
+.vscode/
+.azure/.preview-temp/
+.AppleDouble/
+.github/agents/
+.env
+.env.*
+!.env.example
+services/web/public/content/site-content.json
+services/web/public/assets/*
+!services/web/public/assets/.gitkeep

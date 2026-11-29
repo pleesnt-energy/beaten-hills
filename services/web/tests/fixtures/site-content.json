@@ -1,0 +1,51 @@
+{
+  "generatedAt": "2026-01-01T00:00:00.000Z",
+  "releases": [
+    {
+      "id": "fixture-release",
+      "title": "Illustrative release (not a real release)",
+      "date": "2026-01-01",
+      "image": "/assets/example.jpg",
+      "listeningUrl": "https://soundcloud.com/beatenhills",
+      "label": "EXAMPLE"
+    }
+  ],
+  "shows": [
+    {
+      "id": "fixture-show",
+      "title": "Illustrative show (not a real event)",
+      "date": "2026-01-01",
+      "venue": "Example venue",
+      "location": "Example location"
+    }
+  ],
+  "dispatches": [
+    {
+      "id": "fixture-dispatch",
+      "title": "Illustrative editorial format",
+      "body": "Example text only; not a current-news claim.",
+      "date": "2026-01-18"
+    }
+  ],
+  "signals": [
+    {
+      "id": "fixture-signal",
+      "title": "Illustrative signal format",
+      "body": "Example text only; not security advice.",
+      "date": "2026-01-19"
+    }
+  ],
+  "broadcasts": [
+    {
+      "id": "fixture-broadcast",
+      "category": "LISTENING NOTE",
+      "title": "Illustrative broadcast note",
+      "body": "Example text only; this is a format sample.",
+      "label": "EXAMPLE"
+    }
+  ],
+  "profile": {
+    "biography": "Fixture biography placeholder, not a factual artist biography.",
+    "links": []
+  }
+}
