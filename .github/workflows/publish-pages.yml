@@ -52,6 +52,8 @@ jobs:
         run: node -e "const fs=require('node:fs');fs.copyFileSync('services/web/dist/index.html','services/web/dist/404.html');fs.writeFileSync('services/web/dist/.nojekyll','');"
       - name: Configure Pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
