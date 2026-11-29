@@ -49,7 +49,9 @@ jobs:
       - name: Build static website
         run: npm --prefix services/web run build
       - name: Add GitHub Pages fallback and marker
-        run: node -e "const fs=require('node:fs');fs.copyFileSync('services/web/dist/index.html','services/web/dist/404.html');fs.writeFileSync('services/web/dist/.nojekyll','');"
+        run: |
+          node -e "const fs=require('node:fs');fs.copyFileSync('services/web/dist/index.html','services/web/dist/404.html');fs.writeFileSync('services/web/dist/.nojekyll','');"
+          for route in music broadcast dispatches signals about; do mkdir -p "services/web/dist/$route"; cp services/web/dist/index.html "services/web/dist/$route/index.html"; done
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:

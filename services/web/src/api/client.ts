@@ -19,6 +19,9 @@ type PublishedRecord = {
 
 const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null;
 const text = (value: unknown, fallback = ''): string => typeof value === 'string' ? value : fallback;
+const assetUrl = (value: string): string => value.startsWith('/') && !value.startsWith('//')
+  ? `${import.meta.env.BASE_URL}${value.slice(1)}`
+  : value;
 
 const records = (value: unknown): PublishedRecord[] => {
   if (!Array.isArray(value)) throw new Error('Generated content contains an invalid collection.');
@@ -30,7 +33,7 @@ const release = (value: PublishedRecord, index: number): Release => ({
   title: text(value.title, 'Untitled release'),
   description: text(value.description, text(value.body)),
   ...(typeof value.date === 'string' && value.date ? { date: value.date } : {}),
-  image: text(value.image),
+  image: assetUrl(text(value.image)),
   listeningUrl: text(value.listeningUrl),
   label: text(value.label, 'RELEASE'),
   ...(value.featured === true ? { featured: true } : {}),
@@ -52,7 +55,7 @@ const editorial = (value: PublishedRecord, index: number): EditorialEntry => ({
   body: text(value.body, text(value.description)),
   meta: text(value.label),
   ...(typeof value.date === 'string' && value.date ? { date: value.date } : {}),
-  ...(typeof value.image === 'string' && value.image ? { image: value.image } : {}),
+  ...(typeof value.image === 'string' && value.image ? { image: assetUrl(value.image) } : {}),
 });
 
 const profile = (value: unknown): ArtistProfile => {
@@ -63,7 +66,7 @@ const profile = (value: unknown): ArtistProfile => {
   }) : [];
   return {
     biography: text(value.biography),
-    ...(typeof value.image === 'string' ? { image: value.image } : {}),
+    ...(typeof value.image === 'string' ? { image: assetUrl(value.image) } : {}),
     ...(typeof value.altText === 'string' ? { altText: value.altText } : {}),
     links,
   };
